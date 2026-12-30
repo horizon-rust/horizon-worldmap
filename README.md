@@ -1,7 +1,7 @@
-# World Map for Horizon
+# Horizon World Map
 
-A full screen map that writes itself as you explore, for [Horizon](https://playhorizon.dev)
-(Minecraft Java Edition 26.3, rewritten in Rust). A native mod.
+**A full-screen map that writes itself as you explore — with a minimap, cave layers, waypoints, sharing, and PNG export.**
+A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.4.1 in Rust).
 
 > [Русская версия ниже](#world-map-для-horizon)
 
@@ -34,97 +34,95 @@ A full screen map that writes itself as you explore, for [Horizon](https://playh
 
 ## Features
 
-- **Self-writing map.** The terrain you have seen stays on the map after you leave, kept
-  per world, dimension and cave layer, in the vanilla map colours.
-- **Smooth.** Drag to move, scroll to zoom towards the pointer. Moving the map draws
-  nothing again; far zoom blurs instead of flickering.
-- **Cave layers.** Under a roof, in a cave or in the Nether the map shows the floor round
-  you. *Layered* keeps a map for each 16 blocks of height, *full* one for every height; a
-  *Top Y* slider (-64 to 319) sets the highest block shown.
-- **Waypoints.** Right-click for a menu: add, rename, 16 colours, three shapes, teleport
-  (`/tp`), delete. Waypoints are drawn in the world with their name and distance, and one
-  is made where you die.
-- **Dimensions.** One button shows the Overworld, the Nether or the End from any of them,
-  with the other world's coordinates of the place under the pointer (Nether = Overworld / 8).
-- **Day and night.** The surface of the Overworld gets dark at night, as the sky does, and
-  lit blocks (torches, lava, lanterns, glowstone) keep their light on the map. Off in the
-  mod's settings.
-- **Minimap** in a corner of the game: the map round you, turning with you (the way you face is
-  up, with the sides of the world on its edge; or north up), your waypoints (those off it on
-  its edge), your place, dark at night like the map. Under a roof or in a cave it shows the
-  floor at your height. Other players are dots on it, bright at your height and dim above
-  or below it. Its corner and size are in Options > Mods; `N` shows or hides it,
-  `Z` changes its scale. Waypoints in the world are a square of their colour with a letter.
-- **Share a place** with a friend: *Share* in a waypoint's menu asks if you really want to share it with
-  everyone in the chat; a friend who has the mod sees `Name shared a waypoint called "Home" from
-  overworld! [Add]` and a click puts it on their map (others just read the place). The chat also says
-  `[Map] Waypoint ... set / removed / added`. The menu shows its hotkeys (E, T, H, DEL: rebindable).
-- **`/wp` commands:** `/wp add [name]`, `del [name or number]`, `rename <number> <name>`, `list`, `clear confirm`,
-  and `share <number> <player>` (a private message: only that player reads it, on any server) or `share <number> all`.
-- **Waypoint list** with search, nearest first, and **groups**: give a waypoint a group in
-  its menu, then click the group's heading in the list to hide or show all of them.
-  **Export** and **Import** (the list's buttons) write and read `exports/waypoints.txt` and
-  `exports/import.txt` in the map's folder; the import also reads the waypoints file of
-  other map mods.
-- **Smooth:** the map keeps gliding when you let go of a drag.
-- **Also:** the biome under the pointer, other players on the map, go to coordinates, a chunk
-  grid, your trail, chunks the game has loaded but the map has not read yet pulse, and the
-  whole map exports as a PNG. Switches for the trail, the in-world markers, the death waypoint,
-  other players and day and night are on the mod's page in Options > Mods.
-- **Russian** interface when the game is in Russian.
-- **Keys** are in Options > Mods > World Map (rebindable).
+- **Self-writing map**: explored terrain persists per world, dimension, and cave layer in vanilla map colours.
+- **Smooth navigation**: inertial drag-to-pan, cursor-centred zoom, and anti-flicker mipmap scaling on large maps.
+- **Cave layers**: underground, under a roof, or in the Nether, view the floor around you in *Layered* (every 16 blocks) or *Full* mode with a *Top Y* slider (`-64` to `319`).
+- **Minimap**: corner HUD map that rotates with your view (with compass directions) or locks north, shows waypoints, other players (dimmed by vertical offset), caves, and day/night lighting.
+- **Waypoints & groups**: right-click context menu with hotkeys (Edit, Teleport `/tp`, Hide, Share, Delete), 16 colours, 3 shapes, automatic death waypoints, in-world markers with distance, searchable waypoint list with collapsible groups, and Export/Import (`exports/waypoints.txt` and `exports/import.txt`, compatible with other map mods).
+- **Waypoint sharing**: share waypoints in public chat or via private message (`/wp share <number> <player>`); players with the mod get a clickable `[Add]` prompt.
+- **Dimensions & day/night**: switch between Overworld, Nether, and End views with converted Overworld/Nether coordinates under the cursor; optional night darkening that keeps torches, lava, lanterns, and glowstone lit.
+- **Extras**: biome under cursor, other players on map, go-to coordinates, chunk grid, player trail, pulsing unmapped chunks, PNG export, and full English/Russian localization.
 
-## Keys
+## Installing
 
-| Key | Does |
+### Via Horizon Launcher (recommended)
+
+1. Open the **Horizon Launcher** (or browse [playhorizon.dev/mods](https://playhorizon.dev/mods)).
+2. Go to the **Mods** page for your instance and search for **World Map** (or use *Add from GitHub* with this repository URL).
+3. Click **Install**, enable it, and let the launcher build the native mod for your instance.
+
+### Manual `.hmod` install
+
+1. Download the latest `.hmod` package from [Releases](https://github.com/horizon-rust/horizon-worldmap/releases).
+2. Place the `.hmod` file into your instance's `horizon-native-mods/` folder (open the game folder from the launcher's instance menu).
+3. Enable the mod in the launcher (or add `mod.worldmap:true` to `horizon-mods.txt`) and launch so the launcher compiles it against your Horizon build.
+
+> [!NOTE]
+> Native mods run with your user account's permissions. World Map targets a pinned Horizon revision (see `mod/horizon-mixin.toml`); on another revision the launcher may offer *Build anyway*, though a newer release may be required.
+
+## Usage, Controls & Commands
+
+### Keybinds
+
+| Key | Action |
 |---|---|
-| M | open or close the map |
-| B | new waypoint at the pointer |
-| C | cave settings |
-| G | chunk grid |
-| H | hide or show waypoints |
-| J | go to coordinates |
-| L | waypoint list |
-| N | minimap on or off |
-| Z | minimap scale |
-| Space | centre on you |
-| `=` / `-` | zoom |
-| Page Up / Page Down | cave map top, 16 blocks |
-| Arrows or WASD | move |
+| **M** | Open / close world map |
+| **B** | New waypoint at cursor |
+| **C** | Cave settings |
+| **G** | Toggle chunk grid |
+| **H** | Show / hide waypoints |
+| **J** | Go to coordinates |
+| **L** | Waypoint list |
+| **N** | Toggle minimap |
+| **Z** | Cycle minimap scale |
+| **Space** | Centre on player |
+| **`=` / `-`** | Zoom in / out |
+| **Page Up / Page Down** | Adjust cave map top (`±16` blocks) |
+| **Arrow keys / WASD** | Pan map |
 
-All of these can be rebound.
+All keys and settings (minimap corner/size, trail, in-world markers, death waypoint, other players, day/night) can be configured in **Options > Mods > World Map**.
 
-## Install
+### Chat commands (`/wp`)
 
-Use the launcher: *Add from GitHub* with this repository's link (or, once it is listed, Mods,
-then **Horizon**, search *World Map*). Native mods run with your rights: the launcher asks you to trust it and
-builds Horizon with the mod (a few minutes the first time).
+| Command | Description |
+|---|---|
+| `/wp add [name]` | Add a waypoint at your position (or rename one at the same spot) |
+| `/wp del [name or number]` | Delete a waypoint (nearest if omitted) |
+| `/wp rename <number> <name>` | Rename a waypoint |
+| `/wp list` | List waypoints |
+| `/wp share <number> <player>` | Privately share a waypoint with a player |
+| `/wp share <number> all` | Share a waypoint to public chat |
+| `/wp clear confirm` | Clear all waypoints in the current dimension |
 
-Made for Horizon Nightly `fdc87aecdbd116bf1e08adcd062fcbaea8c2e2ca` (Minecraft 26.3). On
-another revision the launcher offers *Build anyway*; it may not build there.
+### Saved files
 
-## Files
+Maps and waypoints are stored in `config/worldmap/<world>/` inside your game folder:
 
-`config/worldmap/<world>/` in the game folder: `<dimension>/r.X.Z.bin` (explored chunks of
-the surface, 32 x 32 chunks a file), `<dimension>/c.<layer>.X.Z.bin` (cave layers) and
-`waypoints.txt` (one waypoint a line, tab separated). A single player world is kept under
-its name (`sp-<name>`), a server under its address (`mp-<address>`). Exports go to
-`exports/` beside them.
+- `<dimension>/r.X.Z.bin` — explored surface regions (32×32 chunks per file)
+- `<dimension>/c.<layer>.X.Z.bin` — cave layer regions
+- `waypoints.txt` — tab-separated waypoint list
+- `exports/` — waypoint and PNG exports
 
-## Build from source
+Single-player worlds use `sp-<name>` (or `sp-<name>-<seed>` if two worlds share a name); servers use `mp-<address>`.
 
-`mod/` is a Horizon native mod bundle (`horizon-mixin.toml` and Rust helpers). Pack it:
+## Building from source
 
-    python tools/pack.py        # dist/worldmap-<version>.hnmod
+Install `cargo-horizon-mod` from the Horizon SDK if you are developing Horizon mods:
 
-and install the `.hnmod`, or `horizon-launcher native-build mod --instance <name> --trust-native-code`.
+```sh
+cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+```
 
-## How it works
+`mod/` contains the native mod bundle (`mod/horizon-mixin.toml` and Rust modules). Build and test it directly with the Horizon launcher, or package it with `tools/pack.py`:
 
-Hooks: a module added to the minimap's file (`core.rs`) reuses its column scan and map
-colours to keep the explored map; a module in `game.rs` (`runtime.rs`) holds the screen, the
-waypoints and the markers; the mod screen (`native_mod_screen_open`) and image
-(`native_mod_image`) of Horizon draw it.
+```sh
+horizon-launcher native-build mod --instance <name> --trust-native-code
+python3 tools/pack.py
+```
+
+### How it works
+
+`mod/core.rs` injects into Horizon's minimap module to reuse its column scan and vanilla map colours, while `mod/runtime.rs` manages the full-screen map UI, waypoints, and in-world markers via Horizon's native mod screen and image hooks.
 
 ## Support
 
@@ -133,12 +131,14 @@ waypoints and the markers; the mod screen (`native_mod_screen_open`) and image
   <a href="https://donatello.to/luminaaa"><img alt="Support the author" src="https://img.shields.io/badge/Support%20the%20author-Donatello-ff5e5b?style=for-the-badge&logo=githubsponsors&logoColor=white"></a>
 </p>
 
-## Credits and licence
+## License & Links
 
-MIT, see [LICENSE](LICENSE). Built on [Horizon](https://github.com/horizon-rust/horizon) (MIT)
-and [horizon-mixins](https://github.com/horizon-rust/horizon-mixins) (MIT). Not affiliated
-with Mojang, Microsoft or the authors of other map mods. No code, texture or text of any
-other map mod is used here; the interface and the file formats are this mod's own.
+Licensed under the [MIT License](LICENSE). Built on [Horizon](https://github.com/horizon-rust/horizon) (MIT) and [horizon-mixins](https://github.com/horizon-rust/horizon-mixins) (MIT). Not affiliated with Mojang, Microsoft, or the authors of other map mods; all code, UI, and file formats are original.
+
+- [Horizon Website](https://playhorizon.dev)
+- [Horizon Mods Registry](https://playhorizon.dev/mods)
+- [Horizon on GitHub](https://github.com/horizon-rust/horizon)
+- [Horizon World Map Releases](https://github.com/horizon-rust/horizon-worldmap/releases)
 
 ---
 
@@ -150,62 +150,29 @@ other map mod is used here; the interface and the file formats are this mod's ow
 </p>
 
 Полноэкранная карта, которая рисуется сама по мере исследования, для
-[Horizon](https://playhorizon.dev) (Minecraft Java Edition 26.3 на Rust). Нативный мод.
+[Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.4.1 на Rust). Нативный мод.
 
 ## Возможности
 
-- **Карта запоминает мир.** Увиденная местность остаётся на карте после выхода: отдельно для
-  каждого мира, измерения и пещерного слоя, в цветах обычных карт Minecraft.
-- **Плавно.** Перетаскивайте карту мышью, колесо приближает к курсору. При перемещении
-  картинка не пересчитывается, а далёкий масштаб размывается, а не мерцает.
-- **Пещерные слои.** Под крышей, в пещере и в Незере карта показывает пол вокруг вас.
-  Режим *layered* хранит карту для каждых 16 блоков высоты, *full* одну на все высоты,
-  ползунок *Top Y* (от -64 до 319) задаёт верхний показываемый блок.
-- **Метки.** Правый клик открывает меню: создать, переименовать, 16 цветов, три формы,
-  телепорт (`/tp`), удалить. Метки видны в мире с названием и расстоянием, а на месте смерти
-  метка появляется сама.
-- **Измерения.** Одна кнопка показывает Верхний мир, Незер или Энд из любого из них, с
-  координатами другого мира для точки под курсором (Незер = Верхний мир / 8).
-- **День и ночь.** Поверхность Верхнего мира ночью темнеет вместе с небом, а светящиеся
-  блоки (факелы, лава, фонари, светокамень) остаются яркими. Отключается в настройках мода.
-- **Миникарта** в углу игры: карта вокруг вас, поворачивается за взглядом (куда смотрите,
-  там верх; по краям стороны света; или север сверху), метки (те, что за её краем, на краю),
-  ваше место; ночью темнеет, как карта. Под крышей и в пещере показывает пол на вашей
-  высоте. Другие игроки это точки: яркие на вашей высоте, тусклые выше и ниже. Угол и размер
-  в Настройки > Моды; `N` показывает и прячет её, `Z` меняет масштаб.
-  Метки в мире это квадрат цвета метки с буквой.
-- **Поделиться местом** с другом: *Поделиться* в меню метки спрашивает, точно ли отправить её всем в
-  чат; у друга с модом появляется `Ник поделился меткой «Home» из Верхнего мира! [Добавить]`, клик
-  ставит метку на его карту (у остальных это просто текст с координатами). Чат сообщает `[Map] Метка
-  ... поставлена / удалена / добавлена`. В меню показаны горячие клавиши (E, T, H, DEL: меняются).
-- **Список меток** с поиском, ближайшие первыми, и **группы**: задайте метке группу в её
-  меню, затем нажмите на заголовок группы в списке, чтобы скрыть или показать их все.
-  Кнопки **Export** и **Import** пишут и читают `exports/waypoints.txt` и `exports/import.txt`
-  в папке карты; импорт читает и файл меток других карт.
-- **Плавно:** карта продолжает скользить, когда отпускаешь её после перетаскивания.
-- **Ещё:** биом под курсором, другие игроки на карте, переход к координатам, сетка чанков,
-  след игрока, подсветка чанков, которые игра загрузила, а карта ещё не прочитала, и экспорт
-  всей карты в PNG. Переключатели следа, меток в мире, метки смерти, игроков и дня с ночью на странице мода
-  в Настройки > Моды.
-- **Русский** интерфейс, когда игра на русском.
-- **Клавиши** в Настройки > Управление > Назначение клавиш, раздел *World Map*, со сбросом.
+- **Карта запоминает мир.** Увиденная местность остаётся на карте после выхода: отдельно для каждого мира, измерения и пещерного слоя, в цветах обычных карт Minecraft.
+- **Плавно.** Инерционное перетаскивание мышью, приближение колесом к курсору, сглаживание при отдалении без мерцания.
+- **Пещерные слои.** Под крышей, в пещере и в Незере карта показывает пол вокруг вас: режим *layered* (каждые 16 блоков высоты) или *full*, с ползунком *Top Y* (`-64` до `319`).
+- **Миникарта** в углу экрана: поворачивается за взглядом (со сторонами света) или держит север сверху; показывает метки, других игроков, пещеры и смену дня и ночи. Угол и размер настраиваются в **Настройки > Моды > World Map**; `N` скрывает/показывает её, `Z` меняет масштаб.
+- **Метки и группы.** Правый клик открывает меню с горячими клавишами (создать, переименовать, 16 цветов, 3 формы, телепорт `/tp`, скрыть, поделиться, удалить). Метки видны в мире с названием и расстоянием; при смерти метка ставится автоматически. Список меток (`L`) поддерживает поиск, группы и **Export/Import** (`exports/waypoints.txt` и `exports/import.txt`, включая формат других карт).
+- **Поделиться меткой** можно через меню метки или командой `/wp share <номер> <игрок>` (личным сообщением) / `all` (в общий чат): у игрока с модом появляется кнопка `[Добавить]`.
+- **Команды `/wp`**: `add [имя]`, `del [имя или номер]`, `rename <номер> <имя>`, `list`, `share`, `clear confirm`.
+- **Дополнительно:** переключение измерений с пересчётом координат Незера, биом под курсором, переход к координатам (`J`), сетка чанков (`G`), след игрока, экспорт карты в PNG, русский интерфейс.
 
 ## Установка
 
-Лаунчер: *Add from GitHub* со ссылкой на этот репозиторий (когда мод попадёт в реестр, ещё
-Моды, затем **Horizon**, поиск *World Map*). Нативные моды работают с вашими правами: лаунчер просит довериться моду и
-собирает Horizon вместе с ним (в первый раз несколько минут).
+1. **Через Horizon Launcher (рекомендуется):** откройте вкладку **Моды** (или [playhorizon.dev/mods](https://playhorizon.dev/mods)), найдите **World Map** (или добавьте репозиторий через *Add from GitHub*), нажмите **Установить**, включите мод и соберите инстанс.
+2. **Вручную (`.hmod`):** скачайте `.hmod` из [Releases](https://github.com/horizon-rust/horizon-worldmap/releases), поместите в `horizon-native-mods/` в папке игры, включите мод в лаунчере (или добавьте `mod.worldmap:true` в `horizon-mods.txt`) и запустите игру.
 
-Мод сделан для Horizon Nightly `fdc87aecdbd116bf1e08adcd062fcbaea8c2e2ca` (Minecraft 26.3).
-На другой версии лаунчер предложит *Build anyway*, но сборка может не пройти.
+Нативные моды работают с правами вашего пользователя и собираются под конкретную ревизию Horizon (см. `mod/horizon-mixin.toml`).
 
 ## Файлы и лицензия
 
-Карты лежат в `config/worldmap/<мир>/` в папке игры. Одиночный мир хранится под своим
-названием, сервер под своим адресом. Лицензия MIT, см. [LICENSE](LICENSE). Мод построен на
-Horizon (MIT) и horizon-mixins (MIT) и не связан с Mojang, Microsoft и авторами других
-карт. Кода, текстур и текстов других модов карты здесь нет: интерфейс и форматы файлов
-свои.
+Карты и метки хранятся в `config/worldmap/<мир>/` в папке игры. Лицензия [MIT](LICENSE). Мод построен на [Horizon](https://github.com/horizon-rust/horizon) (MIT) и [horizon-mixins](https://github.com/horizon-rust/horizon-mixins) (MIT) и не связан с Mojang, Microsoft или авторами других карт.
 
 ## Поддержать
 
